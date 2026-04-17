@@ -1,0 +1,22 @@
+# --- Maven Build ---
+target/
+dependency-reduced-pom.xml
+
+# --- Package & Installer (jpackage output) ---
+dist/
+installer/
+
+# --- IntelliJ IDEA ---
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# --- User Data & Logs ---
+rules.json
+*.log
+
+# --- System Files ---
+.DS_Store
+Thumbs.db

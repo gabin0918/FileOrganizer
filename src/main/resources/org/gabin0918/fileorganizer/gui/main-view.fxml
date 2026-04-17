@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="600.0" prefWidth="500.0" spacing="15.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.gabin0918.fileorganizer.gui.MainController">
+
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label text="File Organizer">
+        <font>
+            <Font name="System Bold" size="22.0" />
+        </font>
+    </Label>
+
+    <!-- Folder Selection -->
+    <VBox spacing="5.0">
+        <Label text="Target Directory:" />
+        <HBox spacing="10.0">
+            <TextField fx:id="directoryPathField" editable="false" prefWidth="350.0" promptText="Select folder to monitor..." />
+            <Button onAction="#handleBrowse" text="Browse" />
+        </HBox>
+    </VBox>
+
+    <Separator />
+
+    <!-- Rule Management -->
+    <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+        <Label text="Organization Rules:" />
+        <ListView fx:id="rulesListView" VBox.vgrow="ALWAYS" />
+
+        <HBox spacing="10.0">
+            <TextField fx:id="extInput" prefWidth="80.0" promptText="ext (e.g. pdf)" />
+            <TextField fx:id="folderInput" prefWidth="200.0" promptText="Target folder name" />
+            <Button onAction="#handleAddRule" text="Add Rule" />
+            <Button onAction="#handleDeleteRule" text="Delete" textFill="RED" />
+        </HBox>
+    </VBox>
+
+    <Separator />
+
+    <CheckBox fx:id="othersCheckBox" text="Move unknown files to 'Others' folder" selected="true" />
+
+    <!-- Execution -->
+    <HBox alignment="CENTER_LEFT" spacing="20.0">
+        <Button fx:id="startButton" onAction="#handleStart" prefHeight="40.0" prefWidth="180.0" text="Start Organizer" style="-fx-base: #2ecc71;" />
+        <Label fx:id="statusLabel" text="Status: Idle" textFill="#666666" />
+    </HBox>
+</VBox>
